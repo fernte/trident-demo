@@ -273,6 +273,43 @@ h1 span{display:block}h1{text-wrap:balance}
 @media(min-width:860px){#top.hero::after{background:linear-gradient(90deg,color-mix(in srgb,var(--t-band) 100%,transparent) 12%,color-mix(in srgb,var(--t-band) 96%,transparent) 30%,color-mix(in srgb,var(--t-band) 91%,transparent) 42%,color-mix(in srgb,var(--t-band) 86%,transparent) 46%,color-mix(in srgb,var(--t-band) 55%,transparent) 51%,color-mix(in srgb,var(--t-band) 26%,transparent) 56%,color-mix(in srgb,var(--t-band) 8%,transparent) 61%,color-mix(in srgb,var(--t-band) 0%,transparent) 66%)}}
 @media(max-width:859px) and (orientation:portrait){#top.hero picture::after{background:linear-gradient(var(--t-band) 1.5rem,color-mix(in srgb,var(--t-band) 88%,transparent) 4.25rem,color-mix(in srgb,var(--t-band) 34%,transparent) 5.75rem,transparent 7.5rem)}}
 #top.hero picture::after{inset:-1px}
+
+
+
+@media(max-width:559px) and (min-width:360px) and (orientation:portrait){:root .hero h1+p{white-space:nowrap;max-width:none;font-size:min(1.2rem,calc((100vw - 2*var(--g))/24.6));letter-spacing:-.005em}}
+@media(min-width:560px){:root .hero h1+p{white-space:nowrap;max-width:none}}
+
+:root .hero .copy{display:flex;flex-direction:column}
+:root .hero .cta{order:1;margin-top:1.5rem}
+:root .hero p.why,:root .hero p.pay0{font-weight:400;color:var(--t-intro);font-size:.95rem;line-height:1.4;max-width:none}
+:root .hero p.why{order:2;margin-top:.9rem}:root .hero p.pay0{order:3;margin-top:0}
+@media(min-width:860px){:root .hero .cta{margin-top:2.25rem}:root .hero p.why{margin-top:1.1rem}:root .hero p:is(.why,.pay0){font-size:1rem}}
+
+:root #top h1{letter-spacing:-.045em;line-height:.98}:root #top h1 span{white-space:nowrap}
+@media(max-width:559px){:root #top h1{font-size:min(4.6rem,calc((100vw - 2*var(--g))/6.2))}}
+@media(min-width:560px) and (orientation:portrait),(min-width:860px) and (min-height:501px){:root #top h1{font-size:4.75rem}:root .photo .copy{max-width:none}}
+@media(min-width:860px) and (min-height:501px){:root .photo .copy{width:max-content}}
+
+@media(max-height:500px) and (orientation:landscape){:root .hero h1+p{font-size:.9rem}:root .hero .cta{margin-top:.9rem}:root .hero p.why{margin-top:.6rem}:root .hero p:is(.why,.pay0){font-size:.85rem}:root #top h1{font-size:2.4rem}}
+
+@media(max-width:859px) and (orientation:portrait){
+:root .hero{--clear:0px;padding-top:clamp(.5rem,2vh,1.5rem)}
+@supports(height:1lvh){:root .hero{--clear:calc(100lvh - 100svh)}}
+:root .hero .copy{display:contents}:root .hero .copy>*{position:relative;z-index:1}
+:root .hero h1+p{margin-top:.7rem}
+:root .hero picture{order:1;min-height:7rem;margin-block:-.75rem -1.5rem}
+:root .hero .shot{object-position:35% 46%}
+:root #top.hero picture::after{background:linear-gradient(var(--t-band),color-mix(in srgb,var(--t-band) 84%,transparent) 1.25rem,color-mix(in srgb,var(--t-band) 34%,transparent) 2.75rem,transparent 4.75rem,transparent calc(100% - 4.5rem),var(--t-band))}
+:root .hero .cta{order:2;margin-top:0}
+:root .hero p.why,:root .hero p.pay0{order:3}
+:root .hero p.pay0{padding-bottom:calc(1.1rem + var(--clear))}}
+@media(max-width:559px) and (min-width:360px) and (orientation:portrait){:root .hero p.why,:root .hero p.pay0{font-size:min(.95rem,calc((100vw - 2*var(--g))/24.9))}:root .hero p.why{white-space:nowrap}}
+@media(max-width:559px) and (max-height:700px) and (orientation:portrait){:root .hero .cta{gap:.4rem}:root .hero .cta .btn{min-height:3rem;padding-block:.4rem}:root .hero p.why{margin-top:.6rem}:root .hero p.pay0{padding-bottom:calc(.7rem + var(--clear))}}
+
+@media(min-width:860px) and (max-width:1000px) and (min-height:501px){:root #top h1{font-size:min(4.75rem,6.9vw)}:root .hero h1+p{font-size:1rem}:root .hero .cta .btn{padding-inline:1.1rem;font-size:1rem}}
+
+
+@media(max-height:500px) and (orientation:landscape){:root .hero h1+p{margin-top:.35rem}:root .hero .cta{margin-top:1.5rem}}
 </style><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("mo");{const f=document.fonts,go=()=>document.documentElement.classList.add("in");Promise.race([Promise.all(["40px Wide","16px WideText","800 40px Figtree","500 16px Figtree"].map(x=>f.load(x))),new Promise(z=>setTimeout(z,2e3))]).then(go,go)}</script></head><body>
 <header><div><a class="name" href="#top"><svg class="mark" viewBox="65 30 1590 1400" fill="none" stroke="currentColor" stroke-miterlimit="10" aria-hidden="true"><path stroke-width="58" d="M693 376L858 95L1602 1385H508M417 1385H116L653 441M590 940L860 480L1168 1008M1215 1085L1285 1206H433L554 996M670 1045L817 785M790 1045L870 895"/><path stroke-width="40" d="M860 110V475M1285 1206L1590 1380M433 1206L125 1380"/></svg>Trident Auto Works</a>
 <nav aria-label="Page sections"><a href="#services">Services</a><a href="#inspections">Inspections</a><a href="#photos">Photos</a><a href="#about">About us</a><a href="#find">Find us</a></nav>

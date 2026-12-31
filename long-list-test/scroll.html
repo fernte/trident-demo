@@ -344,9 +344,11 @@ html{overflow-x:hidden;scrollbar-width:none}html::-webkit-scrollbar{display:none
 .job>b{overflow-wrap:anywhere;hyphens:manual}
 @container (min-width:760px){.root .m12.c17 .job:last-child{grid-column:span 2}.root .long .job{min-height:92px}}
 @container (min-width:760px) and (max-width:999px){.root .m12.c17 .job:last-child{grid-column:span 4}}
-@container (max-width:759px){.root .long .job{padding-block:5px;gap:2px}.root .long .job>svg{width:clamp(23px,calc(5.4svh - 3px),36px);height:clamp(23px,calc(5.4svh - 3px),36px)}
+@container (max-width:759px){.root .long .job{padding-block:5px;gap:2px}.root .long .job>svg{width:30px;height:30px}
 .root .long{grid-template-columns:none;grid-template-rows:repeat(3,minmax(min-content,1fr));grid-auto-flow:column;grid-auto-columns:38cqw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;max-height:420px}.long .job{scroll-snap-align:start}.root .back:has(+.long) .sw{display:flex}.root .back:has(+.long) h2{font-size:min(20px,5cqw);white-space:normal;line-height:1.1}.back:has(+.long) .sw i{display:none}}
-@media (min-height:820px){@container (max-width:759px){.root .long{grid-template-rows:repeat(4,minmax(min-content,1fr));max-height:560px}}}
+@media (min-height:720px){@container (max-width:759px){.root .long .job>svg{width:36px;height:36px}}}
+@media (max-height:659px){@container (max-width:759px){.root .long .job>svg{width:24px;height:24px}}}
+@media (min-height:900px){@container (max-width:759px){.root .long{grid-template-rows:repeat(4,minmax(min-content,1fr));max-height:560px}}}
 
 @container (max-width:759px){.root .jobs.long{display:grid;grid-template:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:minmax(56px,auto);max-height:none;overflow:visible;flex:none;background:none}.root .jobs.long .job{min-height:56px;justify-content:center;padding-block:8px;box-shadow:inset -1px -1px 0 var(--t-rule);grid-column:auto!important}.root .jobs.long .job>svg{display:none}.root .back:has(+.jobs) .sw{display:none!important}}
 </style>

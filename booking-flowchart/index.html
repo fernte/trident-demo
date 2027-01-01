@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Full booking flowchart</title>
+<title>Booking process | Trident Auto Works</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../shared/fonts.css">
 <style>
@@ -38,30 +38,29 @@ dt{font-weight:700}dd{margin:0}@media(max-width:600px){dl div{grid-template-colu
 ol{padding-left:28px;margin:8px 0 0;max-width:70ch}ol li{margin:0 0 8px;padding-left:4px}ol li:target{outline:3px solid var(--loop);outline-offset:4px}
 h3{margin:22px 0 0;font-size:19px}
 </style></head><body>
-<header><div class="in"><h1>The whole booking, start to finish</h1>
-<p>Every step, question and exception in the design on 1 January 2027.</p>
-<nav><a href="#s1">Booking online</a><a href="#s2">The call</a><a href="#s3">The day</a><a href="#s4">Changes</a><a href="#rules">Rules behind it</a></nav></div></header>
-<div class="in" style="padding-bottom:10px"><p>Read it from the top. A thick teal line goes back up to an earlier step, and the job carries on from there. If a line is hard to follow, tap the "Back to" or "Go to" link in the box and it takes you there.</p>
-<ul class="key"><li class="k-c"><i></i>Customer</li><li class="k-s"><i></i>Staff</li><li class="k-y"><i></i>Happens by itself</li><li class="k-q"><i></i>Question</li><li class="k-w"><i></i>Waiting</li><li class="k-g"><i></i>Finished</li><li class="k-x"><i></i>Not happening</li><li><b></b>Loops back up</li><li><b class="e"></b>Not going ahead</li><li><span style="border:1.5px dashed;border-radius:4px;padding:0 6px">Dashed</span>Not settled yet</li></ul></div>
+<header><div class="in"><h1>Booking process</h1>
+<p>Trident Auto Works. 1 January 2027.</p>
+<nav><a href="#s1">Booking online</a><a href="#s2">The call</a><a href="#s3">The day</a><a href="#s4">Changes</a><a href="#rules">Rules</a></nav></div></header>
+<div class="in" style="padding-bottom:10px"><p>Start at the top. A thick teal line returns to an earlier step. The "Back to" and "Go to" links in the boxes jump to that step.</p>
+<ul class="key"><li class="k-c"><i></i>Customer</li><li class="k-s"><i></i>Staff</li><li class="k-y"><i></i>Automatic</li><li class="k-q"><i></i>Question</li><li class="k-w"><i></i>Waiting</li><li class="k-g"><i></i>Finished</li><li class="k-x"><i></i>Not happening</li><li><b></b>Returns to an earlier step</li><li><b class="e"></b>Not going ahead</li><li><span style="border:1.5px dashed;border-radius:4px;padding:0 6px">Dashed</span>To be confirmed</li></ul></div>
 <div class="chart" id="fl"></div>
-<section id="rules" style="margin-top:44px"><div class="in"><h2>Rules behind the boxes</h2><dl id="rl"></dl></div></section>
+<section id="rules" style="margin-top:44px"><div class="in"><h2>Rules</h2><dl id="rl"></dl></div></section>
 <script>
 {
-const K={c:'Customer',s:'Staff',y:'By itself',q:'Question',w:'Waiting',g:'Finished',x:'Not happening'};
-// id, kind, place, title, text, statuses, links [words, box], open points
+const K={c:'Customer',s:'Staff',y:'Automatic',q:'Question',w:'Waiting',g:'Finished',x:'Not happening'};
 const F=[
 ['h','Booking online','s1'],
 ['open','c','sp','Opens the website','If they tap a service, an inspection or "Not sure what\'s wrong?" on the home page, booking remembers it.'],
 ['car','c','sp','Picks the car','Make, then model. They can skip it, or say it isn\'t listed.'],
-['talk','q','sp','Carry on online, or talk to us?','The number is on every step, for cars that can\'t be driven or aren\'t safe to drive, or anyone who\'d rather talk.'],
+['talk','q','sp','Carry on online, or talk to us?','The number is on every step, for cars that can\'t be driven or aren\'t safe to drive, or anyone who prefers to talk.'],
 ['ring','c','L','Calls or messages the garage','No online booking is made. Staff take the details.','',[['Go to',"add"]]],
 ['kind','q','R','Repair or inspection?','A service counts as a repair here.'],
 ['job','c','L','Picks the job','From 17 kinds of work, by search, or "Not sure? Just describe it". Only jobs that fit the car show. A job longer than a day starts with a look at the car.','','',1],
 ['insp','c','R','Picks where','At the garage, or we go to the car and they give the town. They see the price for that car.','','',1],
 ['full','q','sp','Is any time free?','It must fit the whole job, at least 2 opening hours from now and up to 5 working days ahead. For today, repairs close at 11am and inspections at 3pm. Closed days don\'t show.','',[['None free, so they call us: back to','ring']],1],
-['time','c','sp','Picks a day and time','One list of times. It never shows mechanics.'],
+['time','c','sp','Picks a day and time','One list of times. Mechanics are not shown.'],
 ['det','c','sp','Fills in their details and books','A repair needs a name and Sri Lankan phone number. An inspection also needs an address, and buyer, seller or broker. If something\'s missing, the page points to it.'],
-['gone','q','sp','Is that time still free?','Somebody else may have just taken it.','',[['No: back to','time']]],
+['gone','q','sp','Is that time still free?','Another customer may have booked it in the meantime.','',[['No: back to','time']]],
 ['land','y','sp','The booking lands on the calendar','The time is held. The customer sees "Not confirmed yet" and gets a WhatsApp saying we\'ll call. Staff get an alert, and it joins the "Needs a call" list.',['Not called yet'],'',1],
 ['h','The call','s2'],
 ['call','s','sp','Staff call the customer','Every online booking gets a call before it\'s confirmed, within 2 working hours.','','',1],
@@ -72,21 +71,21 @@ const F=[
 ['here','q','L','Is the car here now?','Repairs only. "Here now" starts it straight away.','',[['Yes: go to','in']]],
 ['isin','q','sp','Is it an inspection?',''],
 ['adv','s','R','Explains the advance','Rs 5,000, taken off the price. Staff give the bank details, and the travel charge if we go to the car.',['Not called yet'],'',1],
-['paid','q','R','Has it been paid?','A manager or the owner checks the bank and marks it.','',[['Not yet: back to','call']],1],
+['paid','q','R','Has it been paid?','A manager or the owner confirms the payment.','',[['Not yet: back to','call']],1],
 ['conf','s','sp','Staff confirm it','The customer gets a WhatsApp with the day and time. If it doesn\'t arrive, staff call.',['Confirmed'],'',1],
 ['h','The day','s3'],
 ['rem','y','sp','A reminder goes out','By WhatsApp, only for confirmed jobs, at the time set in settings.','','',1],
 ['up','q','sp','Is the car here on time?','For an inspection away from the garage, we go to the car instead.'],
 ['late','y','R','It shows "Not here yet"','30 minutes after the drop-off time. They go on "Needs a call", so staff call them.'],
 ['com','q','R','Are they still coming?','No answer gets noted, and they stay on the list.','',[['Another day: go to','chg']]],
-['ns','x','R','They didn\'t come','The time is free again. Their page counts it, such as "2 no-shows". If they turn up later that day, staff can undo it.',['No-show'],[['Go to','money?']]],
+['ns','x','R','The customer didn\'t come','The time is free again, and the no-show is noted on their record. If they turn up later that day, staff can undo it.',['No-show'],[['Go to','money?']]],
 ['in','s','sp','The work starts','Staff tap "In the garage" when the car arrives. For a repair, we agree the price before we start.',['In the garage'],'',1],
 ['over','q','sp','Is it running past its time?',''],
 ['grow','y','R','The block keeps growing','Until someone taps "Done". If it reaches the next job, both turn orange. Nothing moves by itself.','',[['Moving the next job: go to','chg']],1],
 ['fin','q','sp','Is it finished today?',''],
 ['done','g','L','Finished','The mechanic is free from that moment. For an inspection, we go through what we found, and a manager or the owner marks the rest as paid.',['Done']],
 ['chg','s','R','Something changes','This can happen at any point before "Done": the job needs longer, a part is missing, two jobs clash, a mechanic is off, the garage closes that day, or the customer calls.'],
-['more','q','L','Does the car need another job?','For example, the check found a repair. If not, that\'s the end.','',[['Yes: back to','add']]],
+['more','q','L','Does the car need another job?','For example, the check found a repair. If not, the job is complete.','',[['Yes: back to','add']]],
 ['still','q','R','Do they still want it done?','','',[['No: go to','can']]],
 ['h','Changes','s4'],
 ['day','q','sp','Is there a day for it?',''],
@@ -95,11 +94,10 @@ const F=[
 ['told','q','sp','Do they need telling?','Only if we\'ve already called them and the day or time is different.'],
 ['tell','s','R','Staff tell them','By WhatsApp or a call. Until then it shows "Not told yet" and stays on "Needs a call".','','',1],
 ['back','q','sp','Which status did it have before?','It goes back to that one, so no step is done twice.','',[['In the garage: back to','in'],['Confirmed: back to','rem'],['Not called yet: back to','call']]],
-['can','x','sp','Staff cancel it','"Are you sure?" comes first. Then the customer gets a WhatsApp, which says if any other job of theirs is still on. The record is never deleted.',['Cancelled'],'',1],
+['can','x','sp','Staff cancel it','Staff are asked to confirm first. The customer then gets a WhatsApp, which says if any other job of theirs is still on. The record is never deleted.',['Cancelled'],'',1],
 ['money','q','sp','Had they paid anything?','Only inspections take money before the job.'],
-['keep','s','R','Give it back or keep it?','A manager or the owner decides. If it\'s going back, it stays on "Needs a call" until the refund is marked as paid.','','',1],
-['end','x','sp','That\'s the end','Unless they change their mind. Then staff bring the job back by picking a day.','',[['Changed their mind: back to','day']]]];
-// d = straight down, h = sideways, l and r = round the left or right side
+['keep','s','R','Refund the payment or keep it?','A manager or the owner decides. If it is refunded, the booking stays on "Needs a call" until the refund is marked as paid.','','',1],
+['end','x','sp','Booking closed','If the customer changes their mind, staff reopen the job by picking a day.','',[['Changed their mind: back to','day']]]];
 const E=[
 ['d','open','car'],['d','car','talk'],['d','talk','ring','L','C','Talk'],['d','talk','kind','R','C','Carry on'],
 ['d2','kind','job','L','C','Repair'],['d','kind','insp','C','C','Inspection'],['d','job','full','C','L'],['d','insp','full','C','R'],['d','full','time','C','C','Yes'],['l','full','ring'],
@@ -116,19 +114,19 @@ const E=[
 const R=[
 ['Who\'s on "Needs a call"','Anyone not called yet, moved but not told, late, or owed a refund. Also anyone booked on a day that\'s now closed, whose job would end after closing, or whose mechanic has left.'],
 ['The five WhatsApps','Got your booking, confirmed, your day has changed, cancelled, and the reminder. For anything else, staff call.'],
-['Quick jobs','Short jobs like an oil change. They show on the calendar but take no mechanic\'s time, so only so many fit in an hour. The mock-up uses three.'],
+['Quick jobs','Short jobs like an oil change. They show on the calendar but take no mechanic\'s time, so only so many fit in an hour.'],
 ['Long jobs','They run on into the next open day and skip closed days. The mechanic is busy the whole way through.'],
-['Clashes','Staff can put one job on top of another. Both turn orange, and staff decide which one moves. The website only ever sells empty time.'],
+['Clashes','Staff can put one job on top of another. Both turn orange, and staff decide which one moves. The website only offers free time.'],
 ['Closed days and time off','Staff block out the time, and the website stops offering it. Everyone already booked then goes on "Needs a call", and has to be moved before they can be confirmed.'],
-['Saved customers','A known phone number is matched to its customer. The website never changes saved details. If they differ, staff see both and decide.'],
-['Forgotten jobs','A job whose day has passed stays on today\'s screen until someone closes it, moves it or cancels it.'],
+['Saved customers','Returning customers are recognised by staff from their phone number. If the details given are different, staff decide which to keep.'],
+['Jobs left open','A job whose day has passed stays on today\'s screen until someone closes it, moves it or cancels it.'],
 ['Undo','You can undo your own last change, if nobody has changed anything since. If the customer had already been told, they go on "Needs a call".'],
-['Two people at once','The first save goes through. The second person is stopped and shown the latest version.'],
-['Who can do what','Staff run the calendar and jobs. Managers also handle payments, refunds, blocked time and most settings. Only the owner sees the full customer list and changes bank details or logins.']];
+['Two staff editing one booking','The first save goes through. The second person is stopped and shown the latest version.'],
+['Who can do what','Staff run the calendar and jobs. Managers also handle payments, refunds and blocked time. The owner has full access.']];
 const $=i=>document.getElementById(i),N={};let c=0;for(const b of F)if(b[0]!='h')N[b[0]]=++c;
 $('rl').innerHTML=R.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 const el=$('fl'),link=([w,t])=>{if(!t)return'';const k=t.replace('?','');return`<a href="#b-${k}">${w.replace(/(\S+) to$/,'$1&nbsp;to')}&nbsp;${N[k]}</a>`};
-el.innerHTML=F.map(b=>b[0]=='h'?`<h2 class="st" id="${b[2]}">${b[1]}</h2>`:`<div class="n k-${b[1]} ${b[2]}" id="b-${b[0]}" data-i="${b[0]}"><small><u>${N[b[0]]}</u>${K[b[1]]}</small><b>${b[3]}</b>${b[4]}${b[5]||b[7]?'<br>':''}${(b[5]||[]).map(s=>`<em>${s}</em>`).join('')}${b[7]?'<span class="o">Not settled yet</span>':''}${(b[6]||[]).map(link).join('')}</div>`).join('');
+el.innerHTML=F.map(b=>b[0]=='h'?`<h2 class="st" id="${b[2]}">${b[1]}</h2>`:`<div class="n k-${b[1]} ${b[2]}" id="b-${b[0]}" data-i="${b[0]}"><small><u>${N[b[0]]}</u>${K[b[1]]}</small><b>${b[3]}</b>${b[4]}${b[5]||b[7]?'<br>':''}${(b[5]||[]).map(s=>`<em>${s}</em>`).join('')}${b[7]?'<span class="o">To be confirmed</span>':''}${(b[6]||[]).map(link).join('')}</div>`).join('');
 let r=0,last='';for(const n of el.children){const L=n.classList.contains('L'),R=n.classList.contains('R');if(!(R&&last=='L'))r++;n.style.gridRow=r;last=L?'L':''}
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');el.append(svg);
 const draw=()=>{
@@ -139,7 +137,6 @@ const draw=()=>{
  const path=(p,k='n')=>{const w=k=='l'?(big?4:3):2,[x,y]=p.at(-1),[a,b]=p.at(-2),s=k=='l'?6:5,dx=Math.sign(Math.round(x-a)),dy=Math.sign(Math.round(y-b)),bx=x-dx*s*1.6,by=y-dy*s*1.6,d='M'+[...p.slice(0,-1),[bx,by]].map(z=>z.join(' ')).join('L');
   h+=`<path d="${d}" fill="none" stroke="var(--bg)" stroke-width="${w+3}"/><path d="${d}" fill="none" stroke="${col[k]}" stroke-width="${w}" stroke-linejoin="round"${k=='e'?' stroke-dasharray="6 4"':''}/><polygon points="${x},${y} ${bx+dy*s},${by+dx*s} ${bx-dy*s},${by-dx*s}" fill="${col[k]}"/>`};
  const lab=(t,x,y)=>{if(!t)return;const s=document.createElement('span');s.className='lab';s.textContent=t;s.style.left=x+'px';s.style.top=y+'px';el.append(s)};
- // lines round the sides: spread where they meet a box, then give each its own lane, shortest nearest the boxes
  for(const S of['l','r']){const V=E.filter(e=>e[0]==S).map(e=>({a:e[1],b:e[2],red:e[3]=='e'})),at={};
   for(const v of V){(at[v.a]??=[]).push([v,'y1',(P[v.b].t<P[v.a].t?-1:1)*Math.abs(P[v.b].t-P[v.a].t)]);(at[v.b]??=[]).push([v,'y2',(P[v.a].t<P[v.b].t?-1:1)*Math.abs(P[v.a].t-P[v.b].t)])}
   for(const k in at){const g=at[k].sort((p,q)=>(p[2]<0)==(q[2]<0)?q[2]-p[2]:p[2]-q[2]);g.forEach(([v,f],i)=>v[f]=P[k].t+P[k].h*(i+1)/(g.length+1))}

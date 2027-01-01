@@ -59,7 +59,7 @@ const F=[
 ['insp','c','R','Picks where','At the garage, or we go to the car and they give the town. They see the price for that car.','','',1],
 ['full','q','sp','Is any time free?','It must fit the whole job, at least 2 opening hours from now and up to 5 working days ahead. For today, repairs close at 11am and inspections at 3pm. Closed days don\'t show.','',[['None free, so they call us: back to','ring']],1],
 ['time','c','sp','Picks a day and time','One list of times. Mechanics are not shown.'],
-['det','c','sp','Fills in their details and books','A repair needs a name and Sri Lankan phone number. An inspection also needs an address, and buyer, seller or broker. If something\'s missing, the page points to it.'],
+['det','c','sp','Fills in their details and books','A repair needs a name and Sri Lankan phone number. An inspection also needs an address, and buyer, seller or broker. If something\'s missing, the page points to it.','','',1],
 ['gone','q','sp','Is that time still free?','Another customer may have booked it in the meantime.','',[['No: back to','time']]],
 ['land','y','sp','The booking lands on the calendar','The time is held. The customer sees "Not confirmed yet" and gets a WhatsApp saying we\'ll call. Staff get an alert, and it joins the "Needs a call" list.',['Not called yet'],'',1],
 ['h','The call','s2'],
@@ -117,12 +117,12 @@ const R=[
 ['Quick jobs','Short jobs like an oil change. They show on the calendar but take no mechanic\'s time, so only so many fit in an hour.'],
 ['Long jobs','They run on into the next open day and skip closed days. The mechanic is busy the whole way through.'],
 ['Clashes','Staff can put one job on top of another. Both turn orange, and staff decide which one moves. The website only offers free time.'],
-['Closed days and time off','Staff block out the time, and the website stops offering it. Everyone already booked then goes on "Needs a call", and has to be moved before they can be confirmed.'],
-['Saved customers','Returning customers are recognised by staff from their phone number. If the details given are different, staff decide which to keep.'],
+['Closed days and time off','A manager or the owner blocks out the time, and the website stops offering it. If the garage is closed, everyone already booked then goes on "Needs a call" and has to be moved. If one mechanic is off, their jobs at that time turn orange for staff to move.'],
+['Saved customers','A returning customer is matched by phone number. If the details they give are different, staff see both and decide.'],
 ['Jobs left open','A job whose day has passed stays on today\'s screen until someone closes it, moves it or cancels it.'],
 ['Undo','You can undo your own last change, if nobody has changed anything since. If the customer had already been told, they go on "Needs a call".'],
 ['Two staff editing one booking','The first save goes through. The second person is stopped and shown the latest version.'],
-['Who can do what','Staff run the calendar and jobs. Managers also handle payments, refunds and blocked time. The owner has full access.']];
+['Who can do what','Staff run the calendar and jobs. Managers also handle payments, refunds, blocked time and most settings. The owner has full access. These levels are to be confirmed.']];
 const $=i=>document.getElementById(i),N={};let c=0;for(const b of F)if(b[0]!='h')N[b[0]]=++c;
 $('rl').innerHTML=R.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 const el=$('fl'),link=([w,t])=>{if(!t)return'';const k=t.replace('?','');return`<a href="#b-${k}">${w.replace(/(\S+) to$/,'$1&nbsp;to')}&nbsp;${N[k]}</a>`};

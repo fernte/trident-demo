@@ -44,15 +44,11 @@ ul.t{margin:0;padding-left:20px}ul.t li{margin:0 0 9px}
 </style></head><body>
 <header><div class="in"><h1>System overview</h1>
 <p>Trident Auto Works. 1 January 2027.</p>
-<nav><a href="#flow">Booking flow</a><a href="#architecture">Parts of the system</a><a href="#records">Records</a></nav></div></header>
+<nav><a href="#architecture">Parts of the system</a><a href="#records">Records</a></nav></div></header>
 
-<section id="flow"><div class="in"><h2>Booking flow</h2>
-<p>Start at the top. If a job moves to another day, the thick teal line returns to an earlier step, and the job keeps its status.</p>
-<ul class="key"><li class="k-c"><i></i>Customer</li><li class="k-s"><i></i>Staff</li><li class="k-y"><i></i>Automatic</li><li class="k-q"><i></i>Question</li><li class="k-w"><i></i>Waiting</li><li><b></b>Returns to an earlier step</li><li><b class="e"></b>Cancelled</li></ul>
-<div class="chart" id="fl"></div></div></section>
 
 <section id="architecture"><div class="in"><h2>Parts of the system</h2>
-<p>The website and the staff dashboard are one system. Every change to a booking follows the same rules, wherever it was made.</p>
+<p>The website and the staff dashboard are one system. Every change to a booking follows the same rules, wherever it was made. The steps are in the <a href="../booking-flowchart/" style="color:inherit;font-weight:600">booking process chart</a>.</p>
 <div class="chart" id="arch"></div>
 </div></section>
 
@@ -65,54 +61,16 @@ ul.t{margin:0;padding-left:20px}ul.t li{margin:0 0 9px}
 <script>
 {
 const K={c:'Customer',s:'Staff',y:'Automatic',q:'Question',w:'Waiting',g:'Finished',x:'Ends here'};
-const F=[
-['h','Booking online'],
-['open','c','sp','Opens the website','Taps "Book a service or repair", or a service on the home page. That service is carried along.'],
-['car','c','sp','Picks the car','Make, then model. They can skip it. If the car can\'t be driven, the page says to call.'],
-['kind','q','sp','Repair or inspection?',''],
-['job','c','L','Picks the job','By category or search, or "Not sure, just describe it". Only jobs that fit the car show.'],
-['insp','c','R','Picks where','At the garage, or we go to the car. Sees the price for that vehicle.'],
-['time','c','sp','Picks a day and time','Only times a mechanic is free for the whole job. Quick jobs don\'t need one. If every time is taken, the page says to call.'],
-['det','c','sp','Fills in their details, taps "Book it"','A repair needs a name and phone. An inspection also needs an address, and buyer, seller or broker.'],
-['land','y','sp','The booking lands on the calendar','The customer gets a WhatsApp saying we will call. Staff get an alert, and it joins the "Needs a call" list.','Not called yet'],
-['h','The call'],
-['call','s','sp','Staff call the customer','They can change the job or the day on the call. If there is no answer, it is noted and the booking stays on the list.'],
-['walk','s','L','Phone or walk-in: staff add it','No call needed. "Here now" puts a repair straight in the garage.'],
-['want','q','R','Do they still want it?',''],
-['isin','q','sp','Is it an inspection?',''],
-['adv','s','R','The advance gets paid','Staff give the bank details and any travel charge. A manager or the owner confirms the payment.','Not called yet'],
-['conf','s','sp','Staff confirm it','The customer gets a WhatsApp with the day and time.','Confirmed'],
-['h','On the day'],
-['rem','y','sp','A reminder goes out','By WhatsApp, at the time set in settings. Confirmed bookings only.'],
-['up','q','sp','Does the car turn up?','30 minutes late shows "Not here yet", so staff call.'],
-['in','s','L','The work starts','The block grows if it runs over, until someone taps "Done".','In the garage'],
-['ns','x','R','The customer didn\'t come','The time is free again, and the no-show is noted on their record.','No-show'],
-['fin','q','sp','Is the job finished?',''],
-['done','g','L','Finished','The mechanic is free straight away. An inspection pays the rest.','Done'],
-['chg','s','R','Something changes','This can happen at any point. The job needs longer, a part is missing, a mechanic is off, or the customer calls.'],
-['more','s','L','Found another job?','If the customer says yes, staff add it as a new job.'],
-['day','q','R','Is there a day for it?',''],
-['move','s','L','Staff move the block','To a new day, time or mechanic. Hours already worked are kept.','Same status as before'],
-['wait','w','R','Goes in the waiting tray','With a note saying why. Staff call the customer, then move it once there\'s a day.','On hold'],
-['tell','s','L','Staff tell the customer','By WhatsApp or a call. It stays on "Needs a call" until they do. If nobody has called them yet, it just waits for its call (9).'],
-['can','x','R','Staff cancel it','The customer gets a WhatsApp. If an advance was paid, a manager or the owner decides on the refund.','Cancelled']];
-const FE=[
-['d','open','car'],['d','car','kind'],['d','kind','job','L','C','Repair'],['d','kind','insp','R','C','Inspection'],['d','job','time','C','L'],['d','insp','time','C','R'],['d','time','det'],['d','det','land'],['d','land','call'],
-['d','call','want','R','C'],['d','want','isin','C','R','Yes'],['d','walk','isin','C','L'],['d','isin','conf','L','L','No'],['d','isin','adv','R','C','Yes'],['d','adv','conf','C','R'],
-['d','conf','rem'],['d','rem','up'],['d','up','in','L','C','Yes'],['d','up','ns','R','C','No'],['d','in','fin','C','L'],['d','fin','done','L','C','Yes'],['d','fin','chg','R','C','No'],
-['d','done','more'],['d','chg','day'],['d','day','move','Q','C','Yes'],['d','day','wait','C','C','No'],['h','wait','move'],['d','move','tell'],
-['railL','tell','rem',0],['railL','more','walk',1],['railR','want','can','No'],['join','chg','can','They cancel']];
-
 const A=[
-['cu','c','L','Customer','On a phone, with no login.'],
+['cu','c','L','Customer','On a phone or computer, with no login.'],
 ['sf','s','R','Garage staff','One login each: staff, manager or owner.'],
 ['web','c','L','The website','Home page and booking steps.'],
 ['dash','s','R','The dashboard','Calendar, "Needs a call", waiting tray, jobs, customers, settings.'],
 ['bk','q','sp','The booking rules','Works out free times, saves bookings, changes status, holds blocked time and builds the "Needs a call" list.'],
-['cat','y','L','Jobs and cars','Categories, jobs and lengths, car makes and models, inspection prices.'],
+['cat','y','L','Jobs and cars','Categories, jobs and lengths, car makes and models, inspection prices.','To be confirmed'],
 ['cus','y','R','Customers','Names, numbers, their cars and notes.'],
 ['core','y','L','The garage','Mechanics, opening hours, settings and the history of changes.'],
-['acc','y','R','Logins','Staff, manager and owner access.'],
+['acc','y','R','Logins','Staff, manager and owner access.','To be confirmed'],
 ['tim','y','L','The timer','Sends reminders on schedule.'],
 ['not','s','R','Messages','Sends every message and records whether it arrived.'],
 ['db','g','L','Database','Stores all the records, with backups.'],
@@ -159,6 +117,6 @@ function build(id,B,E,num,box){
   if(box){const d=document.createElement('div');d.className='app';d.style.cssText=`left:0;right:0;top:${P.web.t-24}px;height:${P.not.b-P.web.t+42}px`;d.innerHTML='<span>Website and dashboard</span>';el.prepend(d);d.style.gridRow='auto'}
   svg.innerHTML=h};
  const ro=new ResizeObserver(draw);ro.observe(el);document.fonts?.ready.then(draw)}
-build('fl',F,FE,1);build('arch',A,AE,0,1);build('data',D,DE,0);
+build('arch',A,AE,0,1);build('data',D,DE,0);
 }
 </script></body></html>

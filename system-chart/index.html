@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trident system chart</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d161b);--ink:light-dark(#0d161b,#eff4f6);--mut:light-dark(#46606d,#b0c1ca);--rule:light-dark(#cbd8de,#2f4552);--line:light-dark(#4a6370,#93abb7);--loop:light-dark(#0d857b,#4fd0c5);--end:light-dark(#b3261e,#ff9086);--band:#0c4d6b;
+--c:light-dark(#d3f0ec,#12433f);--cl:light-dark(#0d857b,#4fd0c5);--s:light-dark(#d4e6f1,#123f56);--sl:light-dark(#0c4d6b,#7fb8d6);--y:light-dark(#eceff1,#212e36);--yl:light-dark(#6b7f89,#8ba0ab);--q:light-dark(#fdedb8,#483a10);--ql:light-dark(#8d6b00,#e3bd4b);--w:light-dark(#fbdbe7,#4c2233);--wl:light-dark(#a92e60,#f28fb4);--g:light-dark(#d9efd5,#1f4026);--gl:light-dark(#2c7a35,#83cf8c);--x:light-dark(#fbdad6,#4d211e);--xl:var(--end)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff}
+.in{max-width:1040px;margin:auto;padding:28px 16px}
+h1{font-size:clamp(32px,5.5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 8px;font-weight:700}
+h3{font-size:19px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:66ch}
+header a{color:#fff;display:inline-flex;align-items:center;min-height:44px;margin-right:20px;font-weight:600;text-underline-offset:4px}
+section{border-top:1px solid var(--rule)}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:12px 0 0;font-size:15px}
+.key li{display:flex;align-items:center;gap:7px}.key i{width:20px;height:16px;border:2px solid var(--l);background:var(--f);border-radius:3px}
+.key b{width:28px;border-top:4px solid var(--loop)}.key b.e{border-color:var(--end);border-top-style:dashed}
+.chart{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 14px;max-width:900px;margin:22px auto 0;padding:0 30px 0 34px;align-items:start}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.n{position:relative;border:2px solid var(--l);background:var(--f);border-radius:6px;padding:9px 11px 10px;font-size:15px;line-height:1.35;z-index:1}
+.n b{display:block;font-size:17px;line-height:1.2;margin:1px 0 3px}
+.n small{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.n u{text-decoration:none;background:var(--l);color:var(--bg);border-radius:4px;min-width:23px;text-align:center;padding:0 4px;font-weight:700}
+.n em{display:inline-block;font-style:normal;font-weight:600;font-size:14px;border:1.5px solid var(--l);background:var(--bg);border-radius:4px;padding:1px 7px;margin-top:7px}
+.n code{font:600 13px/1.2 ui-monospace,Menlo,Consolas,monospace;display:block;color:var(--l)}
+.sp{grid-column:1/3}.L{grid-column:1}.R{grid-column:2}
+.st{white-space:nowrap;grid-column:1/3;margin:6px 0 -30px;font-size:21px;font-weight:700;width:calc(50% - 14px)}
+.k-c{--f:var(--c);--l:var(--cl)}.k-s{--f:var(--s);--l:var(--sl)}.k-y{--f:var(--y);--l:var(--yl)}.k-q{--f:var(--q);--l:var(--ql)}.k-w{--f:var(--w);--l:var(--wl)}.k-g{--f:var(--g);--l:var(--gl)}.k-x{--f:var(--x);--l:var(--xl)}
+.lab{position:absolute;z-index:3;background:var(--bg);font-size:14px;font-weight:600;line-height:1.15;padding:1px 4px;transform:translate(-50%,-50%);white-space:nowrap}
+.app{position:absolute;border:2px dashed var(--sl);border-radius:10px;pointer-events:none}
+.app span{position:absolute;bottom:-12px;left:32px;white-space:nowrap;background:var(--bg);padding:0 7px;font-weight:700;font-size:15px}
+@media(min-width:760px){.chart{gap:46px 40px;padding:0 54px}.sp{width:64%;justify-self:center}#arch .sp,#data .sp{width:100%}.n{padding:11px 14px 12px}}
+.rows{margin:14px 0 0;display:grid;gap:0}
+.rows div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 24px;padding:11px 0;border-top:1px solid var(--rule)}
+.rows dt{font-weight:700}.rows dd{margin:0}
+@media(max-width:600px){.rows div{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;gap:28px 48px}@media(min-width:800px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ul.t{margin:0;padding-left:20px}ul.t li{margin:0 0 9px}
+</style></head><body>
+<header><div class="in"><h1>How the whole system works</h1>
+<p>One booking from the first tap to the finished job, then the software that runs it, then what it saves. It follows the design as it stands on 1 January 2027.</p>
+<nav><a href="#flow">Booking flow</a><a href="#architecture">Architecture</a><a href="#records">What it saves</a></nav></div></header>
+
+<section id="flow"><div class="in"><h2>The booking flow</h2>
+<p>Read it from the top. If a job needs another day, follow the thick teal line back up. It rejoins at the same status, so nobody repeats a step.</p>
+<ul class="key"><li class="k-c"><i></i>Customer</li><li class="k-s"><i></i>Staff</li><li class="k-y"><i></i>Happens by itself</li><li class="k-q"><i></i>Question</li><li class="k-w"><i></i>Waiting</li><li><b></b>Goes back up</li><li><b class="e"></b>Cancelled</li></ul>
+<div class="chart" id="fl"></div></div></section>
+
+<section id="architecture"><div class="in"><h2>The architecture</h2>
+<p>One Django project runs the website and the dashboard. Every change to a booking goes through one set of rules, whichever side it came from. The names in code type are the Django apps.</p>
+<div class="chart" id="arch"></div>
+</div></section>
+
+<section id="records"><div class="in"><h2>What it saves</h2>
+<p>Everything hangs off the booking. A booking is one block on the calendar, and it's never deleted.</p>
+<div class="chart" id="data"></div>
+<p style="margin-top:22px">Every record also carries a branch, so a second garage can be added later. Settings are saved on their own: opening hours, booking rules, prices, the advance, bank details and message times.</p></div></section>
+
+
+<script>
+{
+const K={c:'Customer',s:'Staff',y:'By itself',q:'Question',w:'Waiting',g:'Finished',x:'Ends here'};
+// id, kind, place, title, text, status
+const F=[
+['h','Booking online'],
+['open','c','sp','Opens the website','Taps "Book a service or repair", or a service on the home page. That service is carried along.'],
+['car','c','sp','Picks the car','Make, then model. They can skip it. Can\'t be driven? The page says to call.'],
+['kind','q','sp','Repair or inspection?',''],
+['job','c','L','Picks the job','By category or search, or "Not sure, just describe it". Only jobs that fit the car show.'],
+['insp','c','R','Picks where','At the garage, or we go to the car. Sees the price for that vehicle.'],
+['time','c','sp','Picks a day and time','Only times a mechanic is free for the whole job. Quick jobs don\'t need one. All full? The page says to call.'],
+['det','c','sp','Fills in their details, taps "Book it"','A repair needs a name and phone. An inspection also needs an address, and buyer, seller or broker.'],
+['land','y','sp','The booking lands on the calendar','The customer gets a WhatsApp: got it, wait for our call. Staff get an alert, and it joins the "Needs a call" list.','Not called yet'],
+['h','The call'],
+['call','s','sp','Staff call the customer','They can change the job or the day on the call. No answer? It\'s noted, and the booking stays on the list.'],
+['walk','s','L','Phone or walk-in: staff add it','No call needed. "Here now" puts a repair straight in the garage.'],
+['want','q','R','Do they still want it?',''],
+['isin','q','sp','Is it an inspection?',''],
+['adv','s','R','The advance gets paid','Staff give the bank details and any travel charge. A manager or the owner ticks "paid".','Not called yet'],
+['conf','s','sp','Staff confirm it','The customer gets a WhatsApp with the day and time.','Confirmed'],
+['h','On the day'],
+['rem','y','sp','A reminder goes out','By WhatsApp, at the time set in settings. Confirmed bookings only.'],
+['up','q','sp','Does the car turn up?','30 minutes late shows "Not here yet", so staff call.'],
+['in','s','L','The work starts','The block grows if it runs over, until someone taps "Done".','In the garage'],
+['ns','x','R','They didn\'t come','The time is free again. It\'s counted on their page.','No-show'],
+['fin','q','sp','Is the job finished?',''],
+['done','g','L','Finished','The mechanic is free straight away. An inspection pays the rest.','Done'],
+['chg','s','R','Something changes','This can happen at any point. The job needs longer, a part is missing, a mechanic is off, or the customer calls.'],
+['more','s','L','Found another job?','If the customer says yes, staff add it as a new job.'],
+['day','q','R','Is there a day for it?',''],
+['move','s','L','Staff move the block','To a new day, time or mechanic. Hours already worked are kept.','Same status as before'],
+['wait','w','R','Goes in the waiting tray','With a note saying why. Staff call the customer, then move it once there\'s a day.','On hold'],
+['tell','s','L','Staff tell the customer','By WhatsApp or a call. It stays on "Needs a call" until they do. If nobody has called them yet, it just waits for its call (9).'],
+['can','x','R','Staff cancel it','"Are you sure?" first, then a WhatsApp. If an advance was paid, a manager or the owner keeps it or gives it back.','Cancelled']];
+const FE=[
+['d','open','car'],['d','car','kind'],['d','kind','job','L','C','Repair'],['d','kind','insp','R','C','Inspection'],['d','job','time','C','L'],['d','insp','time','C','R'],['d','time','det'],['d','det','land'],['d','land','call'],
+['d','call','want','R','C'],['d','want','isin','C','R','Yes'],['d','walk','isin','C','L'],['d','isin','conf','L','L','No'],['d','isin','adv','R','C','Yes'],['d','adv','conf','C','R'],
+['d','conf','rem'],['d','rem','up'],['d','up','in','L','C','Yes'],['d','up','ns','R','C','No'],['d','in','fin','C','L'],['d','fin','done','L','C','Yes'],['d','fin','chg','R','C','No'],
+['d','done','more'],['d','chg','day'],['d','day','move','Q','C','Yes'],['d','day','wait','C','C','No'],['h','wait','move'],['d','move','tell'],
+['railL','tell','rem',0],['railL','more','walk',1],['railR','want','can','No'],['join','chg','can','They cancel']];
+
+const A=[
+['cu','c','L','Customer','On a phone, with no login.'],
+['sf','s','R','Garage staff','One login each: staff, manager or owner.'],
+['web','c','L','The website','Home page and booking steps.','','website'],
+['dash','s','R','The dashboard','Calendar, "Needs a call", waiting tray, jobs, customers, settings.','','dashboard'],
+['bk','q','sp','The booking rules','The heart of it. Works out free times, saves bookings, changes status, holds blocked time and builds the "Needs a call" list. Nothing else decides what\'s free.','','bookings'],
+['cat','y','L','Jobs and cars','Categories, jobs and lengths, car makes and models, inspection prices.','','catalog'],
+['cus','y','R','Customers','Names, numbers, their cars, notes and no-shows.','','customers'],
+['core','y','L','The garage','Mechanics, opening hours, settings and the history log. The booking rules read the hours here.','','core'],
+['acc','y','R','Logins','Who can sign in. The dashboard checks their level here before every action.','','accounts'],
+['tim','y','L','The timer','Wakes up on a schedule to send reminders.'],
+['not','s','R','Messages','The only part that sends anything. Logs whether each one worked.','','notifications'],
+['db','g','L','PostgreSQL','The database. The one true copy of everything, with encrypted backups.'],
+['out','w','R','Outside services','<strong>WhatsApp:</strong> customer messages, staff alerts.<br><strong>Email:</strong> new bookings, bank changes, password resets.<br><strong>Google Calendar:</strong> a copy of each booking.<br><strong>Google address lookup:</strong> used by the website\'s address box.']];
+const AE=[['d','cu','web','C','C','Books'],['d','sf','dash','C','C','Signs in'],['d','web','bk','C','L','Asks for times, books'],['d','dash','bk','C','R','Adds, moves, updates'],
+['d','bk','cat','L','C','Job length'],['d','bk','cus','R','C','Finds or adds'],['h','tim','not','Due'],['d','not','out','C','C','Sends'],['railR2','bk','not'],['railL2','bk','db']];
+
+const D=[
+['ct','c','L','Customer','Name, two phone numbers, address, private notes. No-shows are counted.'],
+['cr','c','R','Car','Make, model, number plate, chassis number.'],
+['b','q','sp','Booking','Day, time and length. Status now, and before it went on hold. What the customer was last told. What they said was wrong, and who brings the parts. Hours worked so far. For an inspection: where, price, advance, travel charge, the rest and any refund.'],
+['jt','y','L','Job type','Category, usual length, quick job or not, search words.'],
+['me','s','R','Mechanic','Their jobs, plus any "Not available" time. Quick jobs have no mechanic.'],
+['lg','y','L','History','Who changed what, and when. Tied to a staff login. Never edited.'],
+['ms','y','R','Messages sent','What was sent, to whom, and whether it arrived.']];
+const DE=[['h','ct','cr','Has many'],['d','ct','b','C','L','Makes many'],['d','cr','b','C','R','Is booked in'],['d','jt','b','C','L','Is booked as','up'],['d','me','b','C','R','Does','up'],['railL2','b','lg'],['railR2','b','ms']];
+
+
+const NS='http://www.w3.org/2000/svg';
+function build(id,B,E,num,box){
+ const el=document.getElementById(id);let i=0;
+ el.innerHTML=B.map(b=>b[0]=='h'?`<h3 class="st">${b[1]}</h3>`:`<div class="n k-${b[1]} ${b[2]}" data-i="${b[0]}">${num?`<small><u>${++i}</u>${K[b[1]]}</small>`:b[6]?`<code>${b[6]}</code>`:''}<b>${b[3]}</b>${b[4]}${b[5]?`${b[4]?'<br>':''}<em>${b[5]}</em>`:''}</div>`).join('');
+ // rows: a left box and the right box after it share a row
+ let r=0,last='';for(const n of el.children){const L=n.classList.contains('L'),R=n.classList.contains('R');if(!(R&&last=='L'))r++;n.style.gridRow=r;last=L?'L':''}
+ const svg=document.createElementNS(NS,'svg');svg.setAttribute('aria-hidden','true');el.append(svg);
+ const draw=()=>{
+  const o=el.getBoundingClientRect(),W=o.width,P={};el.querySelectorAll('.n').forEach(n=>{const q=n.getBoundingClientRect();P[n.dataset.i]={l:q.left-o.left,r:q.right-o.left,t:q.top-o.top,b:q.bottom-o.top,w:q.width,h:q.height}});
+  el.querySelectorAll('.lab,.app').forEach(n=>n.remove());
+  const cs=getComputedStyle(el),pl=parseFloat(cs.paddingLeft),pr=parseFloat(cs.paddingRight),gx=parseFloat(cs.columnGap),half=(W-pl-pr-gx)/2,X={L:pl+half/2,R:W-pr-half/2,C:W/2};
+  let h='';const c={n:'var(--line)',l:'var(--loop)',e:'var(--end)'};
+  const path=(p,k='n')=>{const w=k=='l'?4:2,[x,y]=p.at(-1),[a,b]=p.at(-2),s=k=='l'?7:5.5,dx=Math.sign(Math.round(x-a)),dy=Math.sign(Math.round(y-b)),tip=[x,y],bx=x-dx*s*1.7,by=y-dy*s*1.7;
+   const q=[...p.slice(0,-1),[bx,by]];h+=`<path d="M${q.map(z=>z.join(' ')).join('L')}" fill="none" stroke="${c[k]}" stroke-width="${w}" stroke-linejoin="round"${k=='e'?' stroke-dasharray="6 4"':''}/><polygon points="${tip.join()} ${bx+dy*s},${by+dx*s} ${bx-dy*s},${by-dx*s}" fill="${c[k]}"/>`};
+  const lab=(t,x,y)=>{if(!t)return;const s=document.createElement('span');s.className='lab';s.textContent=t;s.style.left=x+'px';s.style.top=y+'px';el.append(s)};
+  for(const [t,a,b,u,v,l,up] of E){const p=P[a],q=P[b],cx=z=>(z.l+z.r)/2;
+   if(t=='d'){const at=(z,k)=>!k||k=='C'?cx(z):k=='Q'?z.l+z.w*.18:X[k],x=at(p,u),y=at(q,v);
+    if(up){path([[x,p.t],[x,q.b]]);lab(l,x,(p.t+q.b)/2);continue}
+    // the gap just above the target is always clear
+    const m=q.t-20;path(Math.abs(x-y)<2?[[x,p.b],[x,q.t]]:[[x,p.b],[x,m],[y,m],[y,q.t]]);lab(l,Math.abs(x-y)<2?x:(x+y)/2,Math.abs(x-y)<2?(q.t-p.b>70?p.b+20:(p.b+q.t)/2-2):m)}
+   if(t=='h'){const y=Math.max(p.t,q.t)+Math.min(p.h,q.h)/2,R=p.l>q.l,s=R?[p.l,q.r]:[p.r,q.l];path([[s[0],y],[s[1],y]]);if(u)lab(u,(s[0]+s[1])/2,Math.min(p.t,q.t)-12)}
+   if(t=='railL'){const x=u?5:pl*.55,y=p.t+p.h/2,z=q.t+q.h/2;path([[p.l,y],[x,y],[x,z],[q.l,z]],'l')}
+   if(t=='railR'){const x=W-pr*.42,y=p.t+p.h/2,z=q.t+q.h/2;path([[p.r,y],[x,y],[x,z],[q.r,z]],'e');lab(u,(p.r+x)/2+2,y-14)}
+   if(t=='join'){const x=W-pr*.42,y=p.t+p.h/2;h+=`<path d="M${p.r} ${y}L${x} ${y}" stroke="${c.e}" stroke-width="2" stroke-dasharray="6 4"/>`}
+   if(t=='railR2'){const x=W-pr*.5,y=p.t+p.h/2,z=q.t+q.h/2;path([[p.r,y],[x,y],[x,z],[q.r,z]])}
+   if(t=='railL2'){const x=pl*.5,y=p.t+p.h/2,z=q.t+q.h/2;path([[p.l,y],[x,y],[x,z],[q.l,z]])}
+  }
+  if(box){const d=document.createElement('div');d.className='app';d.style.cssText=`left:0;right:0;top:${P.web.t-24}px;height:${P.not.b-P.web.t+42}px`;d.innerHTML='<span>One Django project</span>';el.prepend(d);d.style.gridRow='auto'}
+  svg.innerHTML=h};
+ const ro=new ResizeObserver(draw);ro.observe(el);document.fonts?.ready.then(draw)}
+build('fl',F,FE,1);build('arch',A,AE,0,1);build('data',D,DE,0);
+}
+</script></body></html>

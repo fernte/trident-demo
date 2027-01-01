@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full booking flowchart</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d161b);--ink:light-dark(#0d161b,#eff4f6);--rule:light-dark(#cbd8de,#2f4552);--line:light-dark(#4a6370,#93abb7);--loop:light-dark(#0d857b,#4fd0c5);--end:light-dark(#b3261e,#ff9086);--band:#0c4d6b;
+--c:light-dark(#d3f0ec,#12433f);--cl:light-dark(#0d857b,#4fd0c5);--s:light-dark(#d4e6f1,#123f56);--sl:light-dark(#0c4d6b,#7fb8d6);--y:light-dark(#eceff1,#212e36);--yl:light-dark(#5e727c,#8ba0ab);--q:light-dark(#fdedb8,#483a10);--ql:light-dark(#8d6b00,#e3bd4b);--w:light-dark(#fbdbe7,#4c2233);--wl:light-dark(#a92e60,#f28fb4);--g:light-dark(#d9efd5,#1f4026);--gl:light-dark(#2c7a35,#83cf8c);--x:light-dark(#fbdad6,#4d211e);--xl:var(--end)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff}.in{max-width:1040px;margin:auto;padding:26px 16px}
+h1{font-size:clamp(32px,5.5vw,46px);line-height:1.05;margin:0 0 10px}h2{font-size:clamp(25px,4vw,32px);line-height:1.1;margin:0 0 8px}
+p{margin:0 0 10px;max-width:66ch}
+header a{color:#fff;display:inline-flex;align-items:center;min-height:44px;margin-right:18px;font-weight:600;text-underline-offset:4px}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:10px 0 0;font-size:15px}
+.key li{display:flex;align-items:center;gap:7px}.key i{width:20px;height:16px;border:2px solid var(--l);background:var(--f);border-radius:3px}
+.key b{width:28px;border-top:4px solid var(--loop)}.key b.e{border-top:2px dashed var(--end)}
+.chart{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 12px;max-width:980px;margin:8px auto 0;padding:0 34px 0 46px;align-items:start}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.n{position:relative;border:2px solid var(--l);background:var(--f);border-radius:6px;padding:8px 10px 9px;font-size:15px;line-height:1.33;z-index:1}
+.n:target{outline:4px solid var(--loop);outline-offset:3px}
+.n>b{display:block;font-size:16.5px;line-height:1.2;margin:2px 0 3px}
+.n small{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.n u{text-decoration:none;background:var(--l);color:var(--bg);border-radius:4px;min-width:23px;text-align:center;padding:0 4px;font-weight:700}
+.n em{display:inline-block;font-style:normal;font-weight:600;font-size:14px;border:1.5px solid var(--l);background:var(--bg);border-radius:4px;padding:1px 7px;margin:7px 6px 0 0}
+.n a{display:block;width:fit-content;color:var(--ink);font-weight:600;font-size:14px;margin-top:6px;padding:3px 0;text-decoration-color:var(--l);text-decoration-thickness:2px;text-underline-offset:3px}
+.n .o{display:inline-block;font-size:14px;font-weight:600;margin-top:6px;border:1.5px dashed var(--ink);border-radius:4px;padding:1px 7px;text-decoration:none}
+.sp{grid-column:1/3}.L{grid-column:1}.R{grid-column:2}
+.st{white-space:nowrap;grid-column:1/3;margin:6px 0 -28px;font-size:21px;width:calc(50% - 14px);scroll-margin-top:16px}
+.k-c{--f:var(--c);--l:var(--cl)}.k-s{--f:var(--s);--l:var(--sl)}.k-y{--f:var(--y);--l:var(--yl)}.k-q{--f:var(--q);--l:var(--ql)}.k-w{--f:var(--w);--l:var(--wl)}.k-g{--f:var(--g);--l:var(--gl)}.k-x{--f:var(--x);--l:var(--xl)}
+.lab{position:absolute;z-index:3;background:var(--bg);font-size:14px;font-weight:600;line-height:1.15;padding:1px 4px;transform:translate(-50%,-50%);white-space:nowrap}
+@media(min-width:760px){.chart{gap:44px 36px;padding:0 84px 0 96px}.sp{width:70%;justify-self:center}.n{padding:10px 13px 11px}}
+section{border-top:1px solid var(--rule)}
+dl{margin:12px 0 0}dl div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 24px;padding:11px 0;border-top:1px solid var(--rule)}
+dt{font-weight:700}dd{margin:0}@media(max-width:600px){dl div{grid-template-columns:minmax(0,1fr)}}
+ol{padding-left:28px;margin:8px 0 0;max-width:70ch}ol li{margin:0 0 8px;padding-left:4px}ol li:target{outline:3px solid var(--loop);outline-offset:4px}
+h3{margin:22px 0 0;font-size:19px}
+</style></head><body>
+<header><div class="in"><h1>The whole booking, start to finish</h1>
+<p>Every step, question and exception in the design on 1 January 2027.</p>
+<nav><a href="#s1">Booking online</a><a href="#s2">The call</a><a href="#s3">The day</a><a href="#s4">Changes</a><a href="#rules">Rules behind it</a></nav></div></header>
+<div class="in" style="padding-bottom:10px"><p>Read it from the top. A thick teal line goes back up to an earlier step, and the job carries on from there. If a line is hard to follow, tap the "Back to" or "Go to" link in the box and it takes you there.</p>
+<ul class="key"><li class="k-c"><i></i>Customer</li><li class="k-s"><i></i>Staff</li><li class="k-y"><i></i>Happens by itself</li><li class="k-q"><i></i>Question</li><li class="k-w"><i></i>Waiting</li><li class="k-g"><i></i>Finished</li><li class="k-x"><i></i>Not happening</li><li><b></b>Loops back up</li><li><b class="e"></b>Not going ahead</li><li><span style="border:1.5px dashed;border-radius:4px;padding:0 6px">Dashed</span>Not settled yet</li></ul></div>
+<div class="chart" id="fl"></div>
+<section id="rules" style="margin-top:44px"><div class="in"><h2>Rules behind the boxes</h2><dl id="rl"></dl></div></section>
+<script>
+{
+const K={c:'Customer',s:'Staff',y:'By itself',q:'Question',w:'Waiting',g:'Finished',x:'Not happening'};
+// id, kind, place, title, text, statuses, links [words, box], open points
+const F=[
+['h','Booking online','s1'],
+['open','c','sp','Opens the website','If they tap a service, an inspection or "Not sure what\'s wrong?" on the home page, booking remembers it.'],
+['car','c','sp','Picks the car','Make, then model. They can skip it, or say it isn\'t listed.'],
+['talk','q','sp','Carry on online, or talk to us?','The number is on every step, for cars that can\'t be driven or aren\'t safe to drive, or anyone who\'d rather talk.'],
+['ring','c','L','Calls or messages the garage','No online booking is made. Staff take the details.','',[['Go to',"add"]]],
+['kind','q','R','Repair or inspection?','A service counts as a repair here.'],
+['job','c','L','Picks the job','From 17 kinds of work, by search, or "Not sure? Just describe it". Only jobs that fit the car show. A job longer than a day starts with a look at the car.','','',1],
+['insp','c','R','Picks where','At the garage, or we go to the car and they give the town. They see the price for that car.','','',1],
+['full','q','sp','Is any time free?','It must fit the whole job, at least 2 opening hours from now and up to 5 working days ahead. For today, repairs close at 11am and inspections at 3pm. Closed days don\'t show.','',[['None free, so they call us: back to','ring']],1],
+['time','c','sp','Picks a day and time','One list of times. It never shows mechanics.'],
+['det','c','sp','Fills in their details and books','A repair needs a name and Sri Lankan phone number. An inspection also needs an address, and buyer, seller or broker. If something\'s missing, the page points to it.'],
+['gone','q','sp','Is that time still free?','Somebody else may have just taken it.','',[['No: back to','time']]],
+['land','y','sp','The booking lands on the calendar','The time is held. The customer sees "Not confirmed yet" and gets a WhatsApp saying we\'ll call. Staff get an alert, and it joins the "Needs a call" list.',['Not called yet'],'',1],
+['h','The call','s2'],
+['call','s','sp','Staff call the customer','Every online booking gets a call before it\'s confirmed, within 2 working hours.','','',1],
+['ans','q','sp','Do they answer?','If not, staff tap "Called, no answer". It notes who tried and when, and they stay on the list.','',[['No: back to','call'],['Can\'t reach them at all: go to','can']]],
+['want','q','sp','Do they still want it?','','',[['No: go to','can']]],
+['add','s','L','Staff add it themselves','For a call, a message, a walk-in, or another job on the same car. It starts on the soonest free time. It warns about a clash, or if they already have a booking.'],
+['agree','s','R','Goes through it with them','Checks the job, day and time, and who brings the parts. Staff can change any of it, or add another job.','','',1],
+['here','q','L','Is the car here now?','Repairs only. "Here now" starts it straight away.','',[['Yes: go to','in']]],
+['isin','q','sp','Is it an inspection?',''],
+['adv','s','R','Explains the advance','Rs 5,000, taken off the price. Staff give the bank details, and the travel charge if we go to the car.',['Not called yet'],'',1],
+['paid','q','R','Has it been paid?','A manager or the owner checks the bank and marks it.','',[['Not yet: back to','call']],1],
+['conf','s','sp','Staff confirm it','The customer gets a WhatsApp with the day and time. If it doesn\'t arrive, staff call.',['Confirmed'],'',1],
+['h','The day','s3'],
+['rem','y','sp','A reminder goes out','By WhatsApp, only for confirmed jobs, at the time set in settings.','','',1],
+['up','q','sp','Is the car here on time?','For an inspection away from the garage, we go to the car instead.'],
+['late','y','R','It shows "Not here yet"','30 minutes after the drop-off time. They go on "Needs a call", so staff call them.'],
+['com','q','R','Are they still coming?','No answer gets noted, and they stay on the list.','',[['Another day: go to','chg']]],
+['ns','x','R','They didn\'t come','The time is free again. Their page counts it, such as "2 no-shows". If they turn up later that day, staff can undo it.',['No-show'],[['Go to','money?']]],
+['in','s','sp','The work starts','Staff tap "In the garage" when the car arrives. For a repair, we agree the price before we start.',['In the garage'],'',1],
+['over','q','sp','Is it running past its time?',''],
+['grow','y','R','The block keeps growing','Until someone taps "Done". If it reaches the next job, both turn orange. Nothing moves by itself.','',[['Moving the next job: go to','chg']],1],
+['fin','q','sp','Is it finished today?',''],
+['done','g','L','Finished','The mechanic is free from that moment. For an inspection, we go through what we found, and a manager or the owner marks the rest as paid.',['Done']],
+['chg','s','R','Something changes','This can happen at any point before "Done": the job needs longer, a part is missing, two jobs clash, a mechanic is off, the garage closes that day, or the customer calls.'],
+['more','q','L','Does the car need another job?','For example, the check found a repair. If not, that\'s the end.','',[['Yes: back to','add']]],
+['still','q','R','Do they still want it done?','','',[['No: go to','can']]],
+['h','Changes','s4'],
+['day','q','sp','Is there a day for it?',''],
+['move','s','L','Staff move the job','To another day, time or mechanic. If work had started, the hours done are kept and only the rest moves. Clashes turn orange.'],
+['wait','w','R','Goes in the waiting tray','With a note, such as "radiator not here yet". It takes no mechanic\'s time. Staff call the customer.',['On hold'],[['Once there\'s a day: go to','move']]],
+['told','q','sp','Do they need telling?','Only if we\'ve already called them and the day or time is different.'],
+['tell','s','R','Staff tell them','By WhatsApp or a call. Until then it shows "Not told yet" and stays on "Needs a call".','','',1],
+['back','q','sp','Which status did it have before?','It goes back to that one, so no step is done twice.','',[['In the garage: back to','in'],['Confirmed: back to','rem'],['Not called yet: back to','call']]],
+['can','x','sp','Staff cancel it','"Are you sure?" comes first. Then the customer gets a WhatsApp, which says if any other job of theirs is still on. The record is never deleted.',['Cancelled'],'',1],
+['money','q','sp','Had they paid anything?','Only inspections take money before the job.'],
+['keep','s','R','Give it back or keep it?','A manager or the owner decides. If it\'s going back, it stays on "Needs a call" until the refund is marked as paid.','','',1],
+['end','x','sp','That\'s the end','Unless they change their mind. Then staff bring the job back by picking a day.','',[['Changed their mind: back to','day']]]];
+// d = straight down, h = sideways, l and r = round the left or right side
+const E=[
+['d','open','car'],['d','car','talk'],['d','talk','ring','L','C','Talk'],['d','talk','kind','R','C','Carry on'],
+['d2','kind','job','L','C','Repair'],['d','kind','insp','C','C','Inspection'],['d','job','full','C','L'],['d','insp','full','C','R'],['d','full','time','C','C','Yes'],['l','full','ring'],
+['d','time','det'],['d','det','gone'],['r','gone','time'],['d','gone','land','C','C','Yes'],['d','land','call'],
+['d','call','ans'],['l','ans','call'],['d','ans','want','C','C','Yes'],['d','want','agree','R','C','Yes'],['r','want','can','e'],['l','ring','add'],
+['d','add','here'],['d','here','isin','C','L','No'],['l','here','in'],['d','agree','isin','C','R'],
+['d','isin','conf','L','L','No'],['d','isin','adv','R','C','Yes'],['d','adv','paid'],['r','paid','call'],['d','paid','conf','C','R','Yes'],
+['d','conf','rem'],['d','rem','up'],['d','up','in','L','L','Yes'],['d','up','late','R','C','No'],['d','late','com'],['in','com','','Yes'],['d','com','ns','C','C','No'],['r','com','chg'],['r','ns','money','e'],
+['d','in','over'],['d','over','fin','L','L','No'],['d','over','grow','R','C','Yes'],['d','grow','fin','C','R'],['r','grow','chg'],
+['d','fin','done','L','C','Yes'],['d','fin','chg','R','C','No'],['d','done','more'],['l','more','add'],['d','chg','still'],['r','still','can','e'],
+['d','still','day','C','R','Yes'],['d','day','move','L','C','Yes'],['d','day','wait','R','C','No'],['h','wait','move'],['d','move','told','C','L'],
+['d','told','back','L','L','No'],['d','told','tell','R','C','Yes'],['d','tell','back','C','R'],['l','back','call'],['l','back','rem'],['l','back','in'],
+['d','can','money'],['d','money','end','L','L','No'],['d','money','keep','R','C','Yes'],['d','keep','end','C','R'],['l','end','day']];
+const R=[
+['Who\'s on "Needs a call"','Anyone not called yet, moved but not told, late, or owed a refund. Also anyone booked on a day that\'s now closed, whose job would end after closing, or whose mechanic has left.'],
+['The five WhatsApps','Got your booking, confirmed, your day has changed, cancelled, and the reminder. For anything else, staff call.'],
+['Quick jobs','Short jobs like an oil change. They show on the calendar but take no mechanic\'s time, so only so many fit in an hour. The mock-up uses three.'],
+['Long jobs','They run on into the next open day and skip closed days. The mechanic is busy the whole way through.'],
+['Clashes','Staff can put one job on top of another. Both turn orange, and staff decide which one moves. The website only ever sells empty time.'],
+['Closed days and time off','Staff block out the time, and the website stops offering it. Everyone already booked then goes on "Needs a call", and has to be moved before they can be confirmed.'],
+['Saved customers','A known phone number is matched to its customer. The website never changes saved details. If they differ, staff see both and decide.'],
+['Forgotten jobs','A job whose day has passed stays on today\'s screen until someone closes it, moves it or cancels it.'],
+['Undo','You can undo your own last change, if nobody has changed anything since. If the customer had already been told, they go on "Needs a call".'],
+['Two people at once','The first save goes through. The second person is stopped and shown the latest version.'],
+['Who can do what','Staff run the calendar and jobs. Managers also handle payments, refunds, blocked time and most settings. Only the owner sees the full customer list and changes bank details or logins.']];
+const $=i=>document.getElementById(i),N={};let c=0;for(const b of F)if(b[0]!='h')N[b[0]]=++c;
+$('rl').innerHTML=R.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+const el=$('fl'),link=([w,t])=>{if(!t)return'';const k=t.replace('?','');return`<a href="#b-${k}">${w.replace(/(\S+) to$/,'$1&nbsp;to')}&nbsp;${N[k]}</a>`};
+el.innerHTML=F.map(b=>b[0]=='h'?`<h2 class="st" id="${b[2]}">${b[1]}</h2>`:`<div class="n k-${b[1]} ${b[2]}" id="b-${b[0]}" data-i="${b[0]}"><small><u>${N[b[0]]}</u>${K[b[1]]}</small><b>${b[3]}</b>${b[4]}${b[5]||b[7]?'<br>':''}${(b[5]||[]).map(s=>`<em>${s}</em>`).join('')}${b[7]?'<span class="o">Not settled yet</span>':''}${(b[6]||[]).map(link).join('')}</div>`).join('');
+let r=0,last='';for(const n of el.children){const L=n.classList.contains('L'),R=n.classList.contains('R');if(!(R&&last=='L'))r++;n.style.gridRow=r;last=L?'L':''}
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');el.append(svg);
+const draw=()=>{
+ const o=el.getBoundingClientRect(),W=o.width,P={};el.querySelectorAll('.n').forEach(n=>{const q=n.getBoundingClientRect();P[n.dataset.i]={l:q.left-o.left,r:q.right-o.left,t:q.top-o.top,b:q.bottom-o.top,w:q.width,h:q.height}});
+ el.querySelectorAll('.lab').forEach(n=>n.remove());
+ const cs=getComputedStyle(el),pl=parseFloat(cs.paddingLeft),pr=parseFloat(cs.paddingRight),gx=parseFloat(cs.columnGap),half=(W-pl-pr-gx)/2,X={L:pl+half/2,R:W-pr-half/2};
+ let h='';const col={n:'var(--line)',l:'var(--loop)',e:'var(--end)'},big=W>700;
+ const path=(p,k='n')=>{const w=k=='l'?(big?4:3):2,[x,y]=p.at(-1),[a,b]=p.at(-2),s=k=='l'?6:5,dx=Math.sign(Math.round(x-a)),dy=Math.sign(Math.round(y-b)),bx=x-dx*s*1.6,by=y-dy*s*1.6,d='M'+[...p.slice(0,-1),[bx,by]].map(z=>z.join(' ')).join('L');
+  h+=`<path d="${d}" fill="none" stroke="var(--bg)" stroke-width="${w+3}"/><path d="${d}" fill="none" stroke="${col[k]}" stroke-width="${w}" stroke-linejoin="round"${k=='e'?' stroke-dasharray="6 4"':''}/><polygon points="${x},${y} ${bx+dy*s},${by+dx*s} ${bx-dy*s},${by-dx*s}" fill="${col[k]}"/>`};
+ const lab=(t,x,y)=>{if(!t)return;const s=document.createElement('span');s.className='lab';s.textContent=t;s.style.left=x+'px';s.style.top=y+'px';el.append(s)};
+ // lines round the sides: spread where they meet a box, then give each its own lane, shortest nearest the boxes
+ for(const S of['l','r']){const V=E.filter(e=>e[0]==S).map(e=>({a:e[1],b:e[2],red:e[3]=='e'})),at={};
+  for(const v of V){(at[v.a]??=[]).push([v,'y1',(P[v.b].t<P[v.a].t?-1:1)*Math.abs(P[v.b].t-P[v.a].t)]);(at[v.b]??=[]).push([v,'y2',(P[v.a].t<P[v.b].t?-1:1)*Math.abs(P[v.a].t-P[v.b].t)])}
+  for(const k in at){const g=at[k].sort((p,q)=>(p[2]<0)==(q[2]<0)?q[2]-p[2]:p[2]-q[2]);g.forEach(([v,f],i)=>v[f]=P[k].t+P[k].h*(i+1)/(g.length+1))}
+  const lanes=[];V.sort((p,q)=>Math.abs(p.y1-p.y2)-Math.abs(q.y1-q.y2));
+  for(const v of V){const A=Math.min(v.y1,v.y2)-8,B=Math.max(v.y1,v.y2)+8;let i=0;while(lanes[i]?.some(([x,y])=>A<y&&x<B))i++;(lanes[i]??=[]).push([A,B]);v.i=i}
+  const pad=S=='l'?pl:pr,step=Math.min(17,(pad-(big?14:12))/lanes.length);
+  for(const v of V.reverse()){const p=P[v.a],q=P[v.b],d=(big?16:11)+v.i*step,x=S=='l'?pl-d:W-pr+d,f=S=='l'?'l':'r';path([[p[f],v.y1],[x,v.y1],[x,v.y2],[q[f],v.y2]],v.red?'e':v.y2<v.y1?'l':'n')}}
+ for(const [t,a,b,u,v,l] of E){if(t=='l'||t=='r')continue;const p=P[a],q=P[b],cx=z=>(z.l+z.r)/2,pt=(z,k)=>!k||k=='C'?cx(z):X[k];
+  if(t=='in'){const y=p.t+p.h/2;path([[p.l,y],[X.L,y]]);lab(u,(p.l+X.L)/2,y-11);continue}
+  if(t=='h'){const y=Math.max(p.t,q.t)+Math.min(p.h,q.h)/2;path([[p.l,y],[q.r,y]]);continue}
+  let x=pt(p,u);const y=pt(q,v),m=q.t-18;if(t=='d2')x=p.l+p.w*.2;
+  path(Math.abs(x-y)<2?[[x,p.b],[x,q.t]]:[[x,p.b],[x,m],[y,m],[y,q.t]]);
+  lab(l,Math.abs(x-y)<2?x:(x+y)/2,Math.abs(x-y)<2?(q.t-p.b>70?p.b+18:(p.b+q.t)/2-3):m)}
+ svg.innerHTML=h};
+const ro=new ResizeObserver(draw);ro.observe(el);document.fonts?.ready.then(draw);
+}
+</script></body></html>
